@@ -168,6 +168,12 @@ html.gl .poster{opacity:0;transition:opacity 1.4s var(--ease)}
 .js .intro [data-r]:nth-child(2){transition-delay:.08s}
 .js .intro [data-r]:nth-child(3){transition-delay:.16s}
 .js .intro [data-r]:nth-child(4){transition-delay:.24s}
+.js .case [data-r="img"]{transition-delay:0s}
+.js .case .copy[data-r],.js .case [data-r]:not([data-r="img"]){transition-delay:.12s}
+.js .story-imgs figure:nth-child(2),.js .awgrid figure:nth-child(2){transition-delay:.12s}
+.js .story-imgs figure:nth-child(3),.js .awgrid figure:nth-child(3){transition-delay:.22s}
+.js .wall li:nth-child(3n+2){transition-delay:.08s}
+.js .wall li:nth-child(3n+3){transition-delay:.16s}
 .js [data-r="img"]{transform:none;clip-path:inset(0 0 8% 0);transition-delay:0s}.js [data-r="img"] img{transform:scale(1.05);transition:transform 2.4s var(--ease)}
 .js [data-r="img"].in{clip-path:inset(0)}.js [data-r="img"].in img{transform:none}
 .js [data-r="img"]{transition:opacity 1.85s var(--ease),clip-path 2s var(--ease)}
@@ -246,6 +252,10 @@ html.gl .poster{opacity:0;transition:opacity 1.4s var(--ease)}
  .js [data-r="img"] img{transform:none}
  .js .acad2 .stg,.js .stroke-h .nd{opacity:1;transform:none}
  .bs{stroke-dashoffset:0!important}
+ .js .acad2 .stg .sn,.js .acad2 .stg h3,.js .acad2 .stg .kw,.js .acad2 .stg .en,.js .acad2 .stg .ds{clip-path:none!important;opacity:1!important;transform:none!important}
+ .js .stroke-h .nd .sp,.js .stroke-h .nd .ink{opacity:.5!important;transform:none!important}
+ .ink-ripple{display:none!important}
+ .stg .mk::before{display:none}
 }
 
 
@@ -320,7 +330,23 @@ html.gl .poster{opacity:0;transition:opacity 1.4s var(--ease)}
 .js .stroke-h .nd{opacity:0;transform-box:fill-box;transform-origin:center;transform:scale(.4);transition:opacity .8s var(--ease),transform 1s var(--ease)}
 .js .stroke-h .nd.on{opacity:1;transform:none}
 .js .stroke-h .nd .ink{fill:#141414;opacity:0;transform-box:fill-box;transform-origin:center;transform:scale(.25);transition:opacity 1.2s var(--ease),transform 1.6s var(--ease)}
-.js .stroke-h .nd.on .ink{opacity:.14;transform:scale(1)}
+.js .stroke-h .nd.on .ink{opacity:.16;transform:scale(1)}
+.js .stroke-h .nd .sp{fill:#141414;stroke:#141414;opacity:0;transform-box:fill-box;transform-origin:center;transform:scale(.15);transition:opacity .55s var(--ease),transform .7s var(--ease)}
+.js .stroke-h .nd.on .sp{opacity:.7;transform:scale(1)}
+.js .stroke-h .nd.on .sp.s2{transition-delay:.07s}
+.js .stroke-h .nd.on .sp.s3{transition-delay:.14s}
+.js .stroke-h .nd.on .sp.s4{transition-delay:.2s}
+.js .stroke-h .nd.on .sp.s5{transition-delay:.28s}
+.js .stroke-h .nd.on .sp.fleck{transition-delay:.18s;fill:none}
+.js .acad2 .stg .sn,.js .acad2 .stg h3,.js .acad2 .stg .kw{
+  clip-path:inset(0 105% 0 -2%);
+  transition:clip-path 1s var(--ease);
+}
+.js .acad2 .stg.on .sn{clip-path:inset(0 -2% 0 -2%);transition-delay:.04s}
+.js .acad2 .stg.on h3{clip-path:inset(0 -2% 0 -2%);transition-delay:.14s}
+.js .acad2 .stg.on .kw{clip-path:inset(0 -2% 0 -2%);transition-delay:.28s}
+.js .stg.on .mk{animation:mkBloom .9s var(--ease) both}
+@keyframes mkBloom{0%{transform:scale(.6)}60%{transform:scale(1.08)}100%{transform:scale(1)}}
 .stroke-v{display:none}
 .stages.trail{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,3vw,48px);margin-top:18px}
 .stages.trail .stg{text-align:center;padding:0 6px}
@@ -345,6 +371,16 @@ nav a[aria-current="page"]{border-bottom:1px solid currentColor}
   .bar nav{width:100%;margin-left:0;gap:8px 18px;font-size:13px;flex-wrap:wrap}
   .bar nav a{white-space:nowrap}
 }
+
+.ink-progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:70;pointer-events:none}
+.ink-progress>span{display:block;height:100%;width:100%;background:#fff;opacity:.88;transform:scaleX(var(--p,0));transform-origin:0 50%;will-change:transform}
+.ink-progress.paper>span{background:var(--ink);opacity:.82}
+.inkable{position:relative;overflow:hidden}
+.ink-ripple{position:absolute;border-radius:50%;background:rgba(20,20,20,.16);transform:scale(0);animation:inkRipple .7s var(--ease) forwards;pointer-events:none}
+.btn.solid .ink-ripple,.hcta .ink-ripple,.btn.inv .ink-ripple{background:rgba(255,255,255,.28)}
+@keyframes inkRipple{to{transform:scale(1);opacity:0}}
+@media(hover:hover)and (pointer:fine){.case:hover{transform:translateY(-4px)}}
+.case{transition:transform .55s var(--ease)}
 </style>
 </head>
 <body>
@@ -388,7 +424,7 @@ nav a[aria-current="page"]{border-bottom:1px solid currentColor}
   <p class="lede" data-r>เพราะเทคโนโลยีที่ซับซ้อนต้องการสติและจิตใจที่ละเอียดอ่อน เราจึงฝึกฝนคนทำงานตั้งแต่ภายใน — ปลูกฝังความรอบคอบ ความรับผิดชอบ และสมาธิ ก่อนต่อยอดสู่ทักษะวิศวกรรมขั้นสูง เพื่อสร้างนักประดิษฐ์ที่เป็นนายของเทคโนโลยีอย่างแท้จริง</p>
   <p data-r style="grid-column:2"><a class="alink" href="academy/">อ่านหน้า Academy →</a> · <a class="alink" href="https://www.facebook.com/ArtronAcademy/" target="_blank" rel="noopener">Facebook ↗</a></p>
  </div>
-<div class="avis cwrap"><svg class="stroke-h" viewBox="0 0 1200 120" role="img" aria-label="เส้นพู่กันผ่าน 3 ขั้น: จิตใจ ฝีมือ ปัญญา"><path class="bs wet" pathLength="1" filter="url(#brush)" d="M28 73C86 66 146 61 206 65C334 74 474 53 604 62C732 70 872 51 1002 60C1082 64 1142 70 1180 66" stroke-width="6"/><path class="bs" pathLength="1" filter="url(#brush)" d="M20 70C80 62 140 58 200 62C330 71 470 49 600 58C730 67 870 47 1000 56C1080 61 1140 67 1185 62" stroke-width="13"/><path class="bs thin" pathLength="1" filter="url(#brush)" d="M40 76C120 70 160 66 200 68C330 76 470 55 600 63C730 71 870 53 1000 61C1070 65 1120 70 1150 70" stroke-width="3"/><g class="nd" data-i="0"><circle class="ink" cx="200" cy="62" r="26"/><circle cx="200" cy="62" r="15" fill="#f4f3ef" stroke="#141414" stroke-width="2.4" filter="url(#brush)"/><circle cx="200" cy="62" r="5.5" fill="#141414"/></g><g class="nd" data-i="1"><circle class="ink" cx="600" cy="58" r="26"/><circle cx="600" cy="58" r="15" fill="#f4f3ef" stroke="#141414" stroke-width="2.4" filter="url(#brush)"/><circle cx="600" cy="58" r="5.5" fill="#141414"/></g><g class="nd" data-i="2"><circle class="ink" cx="1000" cy="56" r="26"/><circle cx="1000" cy="56" r="15" fill="#f4f3ef" stroke="#141414" stroke-width="2.4" filter="url(#brush)"/><circle cx="1000" cy="56" r="5.5" fill="#141414"/></g></svg><svg class="stroke-v" viewBox="0 0 40 1000" preserveAspectRatio="none" aria-hidden="true"><path class="bs wet" pathLength="1" d="M16 8C10 128 22 248 16 368S10 608 17 768 14 928 16 992" stroke-width="4" vector-effect="non-scaling-stroke"/><path class="bs" pathLength="1" d="M20 0C14 120 26 240 20 360S14 600 21 760 18 920 20 1000" stroke-width="9" vector-effect="non-scaling-stroke"/></svg><ol class="stages trail"><li class="stg" data-i="0"><span class="mk" aria-hidden="true"></span><p class="sn">ขั้นที่ 1</p><h3>จิตใจ</h3><p class="en">Mindfulness &amp; Heart — จิตสิกขา</p><p class="kw">สติ · สมาธิ · ความรับผิดชอบ</p><p class="ds">เริ่มต้นจากความสงบนิ่งและรอบคอบ มีจิตสำนึกในการทำงาน เข้าใจคุณค่าของงานที่ทำ และพร้อมรับผิดชอบต่อผู้ใช้งานหน้างาน</p></li><li class="stg" data-i="1"><span class="mk" aria-hidden="true"></span><p class="sn">ขั้นที่ 2</p><h3>ฝีมือ</h3><p class="en">Craft &amp; Skill — สีลสิกขา/วินัยและกายภาพ</p><p class="kw">วินัย · ฮาร์ดแวร์ · งานช่างและโปรแกรม</p><p class="ds">ฝึกฝนระเบียบวินัยและความเชี่ยวชาญเชิงช่าง ลงลึกในการออกแบบวงจร ประกอบหุ่นยนต์ และเขียนโค้ดด้วยความประณีตทุกรายละเอียด</p></li><li class="stg" data-i="2"><span class="mk" aria-hidden="true"></span><p class="sn">ขั้นที่ 3</p><h3>ปัญญา</h3><p class="en">Wisdom &amp; System — ปัญญาสิกขา</p><p class="kw">ระบบองค์รวม · การแก้ปัญหา · เกื้อกูลมนุษย์</p><p class="ds">รู้เท่าทันเทคโนโลยี เข้าใจภาพรวมของระบบและบริบทแวดล้อม เพื่อสร้างนวัตกรรมที่แก้ปัญหาได้ตรงจุดและเกื้อกูลธรรมชาติอย่างยั่งยืน</p></li></ol></div>
+<div class="avis cwrap"><svg class="stroke-h" viewBox="0 0 1200 120" role="img" aria-label="เส้นพู่กันผ่าน 3 ขั้น: จิตใจ ฝีมือ ปัญญา"><path class="bs wet" pathLength="1" filter="url(#brush)" d="M28 73C86 66 146 61 206 65C334 74 474 53 604 62C732 70 872 51 1002 60C1082 64 1142 70 1180 66" stroke-width="6"/><path class="bs" pathLength="1" filter="url(#brush)" d="M20 70C80 62 140 58 200 62C330 71 470 49 600 58C730 67 870 47 1000 56C1080 61 1140 67 1185 62" stroke-width="13"/><path class="bs thin" pathLength="1" filter="url(#brush)" d="M40 76C120 70 160 66 200 68C330 76 470 55 600 63C730 71 870 53 1000 61C1070 65 1120 70 1150 70" stroke-width="3"/><g class="nd" data-i="0"><circle class="ink" cx="200" cy="62" r="26"/><g class="splat" aria-hidden="true"><circle class="sp s1" cx="186" cy="48" r="2.2"/><circle class="sp s2" cx="218" cy="72" r="1.5"/><circle class="sp s3" cx="184" cy="74" r="1.8"/><circle class="sp s4" cx="222" cy="46" r="1.1"/><circle class="sp s5" cx="192" cy="84" r="1.25"/><path class="sp fleck" d="M228 64c4-1.5 7 2 5.5 5.5" fill="none" stroke-width="1.15" stroke-linecap="round"/></g><circle cx="200" cy="62" r="15" fill="#f4f3ef" stroke="#141414" stroke-width="2.4" filter="url(#brush)"/><circle cx="200" cy="62" r="5.5" fill="#141414"/></g><g class="nd" data-i="1"><circle class="ink" cx="600" cy="58" r="26"/><g class="splat" aria-hidden="true"><circle class="sp s1" cx="586" cy="44" r="2.2"/><circle class="sp s2" cx="618" cy="68" r="1.5"/><circle class="sp s3" cx="584" cy="70" r="1.8"/><circle class="sp s4" cx="622" cy="42" r="1.1"/><circle class="sp s5" cx="592" cy="80" r="1.25"/><path class="sp fleck" d="M628 60c4-1.5 7 2 5.5 5.5" fill="none" stroke-width="1.15" stroke-linecap="round"/></g><circle cx="600" cy="58" r="15" fill="#f4f3ef" stroke="#141414" stroke-width="2.4" filter="url(#brush)"/><circle cx="600" cy="58" r="5.5" fill="#141414"/></g><g class="nd" data-i="2"><circle class="ink" cx="1000" cy="56" r="26"/><g class="splat" aria-hidden="true"><circle class="sp s1" cx="986" cy="42" r="2.2"/><circle class="sp s2" cx="1018" cy="66" r="1.5"/><circle class="sp s3" cx="984" cy="68" r="1.8"/><circle class="sp s4" cx="1022" cy="40" r="1.1"/><circle class="sp s5" cx="992" cy="78" r="1.25"/><path class="sp fleck" d="M1028 58c4-1.5 7 2 5.5 5.5" fill="none" stroke-width="1.15" stroke-linecap="round"/></g><circle cx="1000" cy="56" r="15" fill="#f4f3ef" stroke="#141414" stroke-width="2.4" filter="url(#brush)"/><circle cx="1000" cy="56" r="5.5" fill="#141414"/></g></svg><svg class="stroke-v" viewBox="0 0 40 1000" preserveAspectRatio="none" aria-hidden="true"><path class="bs wet" pathLength="1" d="M16 8C10 128 22 248 16 368S10 608 17 768 14 928 16 992" stroke-width="4" vector-effect="non-scaling-stroke"/><path class="bs" pathLength="1" d="M20 0C14 120 26 240 20 360S14 600 21 760 18 920 20 1000" stroke-width="9" vector-effect="non-scaling-stroke"/></svg><ol class="stages trail"><li class="stg" data-i="0"><span class="mk" aria-hidden="true"></span><p class="sn">ขั้นที่ 1</p><h3>จิตใจ</h3><p class="en">Mindfulness &amp; Heart — จิตสิกขา</p><p class="kw">สติ · สมาธิ · ความรับผิดชอบ</p><p class="ds">เริ่มต้นจากความสงบนิ่งและรอบคอบ มีจิตสำนึกในการทำงาน เข้าใจคุณค่าของงานที่ทำ และพร้อมรับผิดชอบต่อผู้ใช้งานหน้างาน</p></li><li class="stg" data-i="1"><span class="mk" aria-hidden="true"></span><p class="sn">ขั้นที่ 2</p><h3>ฝีมือ</h3><p class="en">Craft &amp; Skill — สีลสิกขา/วินัยและกายภาพ</p><p class="kw">วินัย · ฮาร์ดแวร์ · งานช่างและโปรแกรม</p><p class="ds">ฝึกฝนระเบียบวินัยและความเชี่ยวชาญเชิงช่าง ลงลึกในการออกแบบวงจร ประกอบหุ่นยนต์ และเขียนโค้ดด้วยความประณีตทุกรายละเอียด</p></li><li class="stg" data-i="2"><span class="mk" aria-hidden="true"></span><p class="sn">ขั้นที่ 3</p><h3>ปัญญา</h3><p class="en">Wisdom &amp; System — ปัญญาสิกขา</p><p class="kw">ระบบองค์รวม · การแก้ปัญหา · เกื้อกูลมนุษย์</p><p class="ds">รู้เท่าทันเทคโนโลยี เข้าใจภาพรวมของระบบและบริบทแวดล้อม เพื่อสร้างนวัตกรรมที่แก้ปัญหาได้ตรงจุดและเกื้อกูลธรรมชาติอย่างยั่งยืน</p></li></ol></div>
  </div>
 </section>
 <section class="sec sand artsec" id="art" aria-label="ศิลปะ + เทคโนโลยี">
@@ -576,6 +612,20 @@ function upd(){const p=prog();if(Math.abs(p-last)<.002)return;last=p;window.__ac
 function tick(){upd();requestAnimationFrame(tick)}
 const io=new IntersectionObserver(es=>{es.forEach(e=>{vis._vis=e.isIntersecting})},{rootMargin:'200px 0px'});io.observe(vis);
 (function loop(){if(vis._vis||last<0)upd();requestAnimationFrame(loop)})();
+})();
+</script>
+
+<script>
+(()=>{const D=document,RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const prog=D.createElement('div');prog.className='ink-progress';prog.setAttribute('aria-hidden','true');prog.innerHTML='<span></span>';D.body.appendChild(prog);
+const hero=D.getElementById('hero'),bar=D.getElementById('bar');
+const tickProg=()=>{const max=Math.max(1,D.documentElement.scrollHeight-innerHeight);prog.style.setProperty('--p',(scrollY/max).toFixed(4));
+ const paper=!bar||bar.classList.contains('lt');prog.classList.toggle('paper',!!paper)};
+tickProg();addEventListener('scroll',tickProg,{passive:true});addEventListener('resize',tickProg);
+if(!RM){D.querySelectorAll('.btn,.hcta,.alink,.ilink').forEach(el=>{el.classList.add('inkable');el.addEventListener('pointerdown',e=>{
+ const r=el.getBoundingClientRect(),size=Math.max(r.width,r.height)*1.15,s=D.createElement('span');s.className='ink-ripple';
+ s.style.width=s.style.height=size+'px';s.style.left=(e.clientX-r.left-size/2)+'px';s.style.top=(e.clientY-r.top-size/2)+'px';
+ el.appendChild(s);s.addEventListener('animationend',()=>s.remove());});});}
 })();
 </script>
 <script type="importmap">{"imports":{"three":"./assets/three.module.min.js"}}</script>
