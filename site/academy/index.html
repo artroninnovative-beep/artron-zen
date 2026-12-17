@@ -11,25 +11,30 @@
 <link rel="preload" href="../assets/anuphan-1.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../css/site.css">
 
+<link rel="stylesheet" href="../css/journey.css">
+<script src="../js/journey.js" defer></script>
 </head>
 <body class="sub">
-<script>document.documentElement.classList.add('js')</script>
+<script>if('IntersectionObserver' in window)document.documentElement.classList.add('js');if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('still')</script>
 <a class="skip" href="#content">ข้ามไปเนื้อหา</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="brush" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="1.6"/></filter></defs></svg>
 <header class="bar" id="bar">
  <a class="logo" href="../" aria-label="Artron Innovative"><img class="lg1" src="../assets/artron-italic-white.svg" alt="Artron" width="96" height="26"><img class="lg2" src="../assets/artron-italic-ink.svg" alt="" aria-hidden="true" width="96" height="26"></a>
- <nav aria-label="เมนู"><a href="../works/">ผลงาน</a><a href="../innovative/">Innovative</a><a href="../academy/" aria-current="page">Academy</a><a href="../about/">เกี่ยวกับ</a><a href="../contact/">ติดต่อ</a></nav>
+ <a class="quick" href="../contact/#cta">ปรึกษาโครงการ <span aria-hidden="true">↗</span></a>
+ <button class="menu" type="button" aria-label="เมนูหลัก" aria-expanded="false" aria-controls="primary"><i></i><i></i></button>
+ <nav id="primary" aria-label="เมนูหลัก"><a href="../works/">ผลงาน</a><a href="../innovative/">Innovative</a><a href="../academy/" aria-current="page">Academy</a><a href="../about/">เกี่ยวกับเรา</a><a href="../contact/">ติดต่อเรา <span aria-hidden="true">↗</span></a></nav>
 </header>
 <main id="top">
-<section class="subhero" id="hero" aria-label="เริ่มต้นจากการบ่มเพาะคน.">
- <img class="poster" src="../assets/workshop-wide-s.webp" alt="" width="600" height="600" aria-hidden="true">
- <div class="wash" aria-hidden="true"></div>
- <svg class="deco" viewBox="0 0 420 180" aria-hidden="true"><path pathLength="1" filter="url(#brush)" d="M8 110C60 96 120 88 170 98C240 112 300 78 360 92C390 98 408 108 416 100" stroke-width="10"/><path pathLength="1" filter="url(#brush)" d="M20 122C80 110 130 104 170 108C240 118 300 88 350 100" stroke-width="2.4"/></svg>
+<section class="subhero editorial academy" id="hero" aria-label="เริ่มต้นจากการบ่มเพาะคน.">
+ <div class="scene-tilt"><img class="scene" src="../assets/workshop-wide-s.webp" alt="" width="1280" height="720" fetchpriority="high"></div>
+ <div class="scrim" aria-hidden="true"></div>
  <div class="sh-copy">
   <p class="label">03 / Artron Academy</p>
   <h1>เริ่มต้นจากการบ่มเพาะคน.</h1>
   <p class="sub">จากจิตใจที่ประณีต สู่ฝีมือที่แม่นยำ — เส้นทาง 3 ขั้นตามหลักไตรสิกขา</p>
+  <div class="jumps"><a href="#path">เส้นทางการเรียนรู้ <span aria-hidden="true">↓</span></a><a href="#enroll">สอบถามหลักสูตร ↓</a></div>
  </div>
+ <div class="chapter" aria-hidden="true">03 <i></i> 05</div>
 </section>
 <div id="content">
 
@@ -110,13 +115,14 @@
  <div class="wrap"><div class="intro">
   <div class="num" data-r><svg class="enso" viewBox="0 0 40 40" aria-hidden="true"><path pathLength="1" filter="url(#brush)" stroke-width="2.4" d="M27.5 6.8C21 3.6 11.6 5.6 7.6 12.6 3.4 20 6.4 30.4 14.6 33.6c7.6 3 16.8-.6 19.2-8.6 1.4-4.6.4-9.8-3-13.6"/><path pathLength="1" filter="url(#brush)" stroke-width=".8" opacity=".55" d="M26 8.4C20.4 5.8 12.6 7.6 9.4 13.6 6 20 8.4 28.6 15.4 31.6c6.6 2.8 14.4-.4 16.6-7.2"/></svg><span class="label">03 / สมัครและสอบถาม</span></div>
   <h2 data-r>คุยเรื่องการเรียน<br>กับเราได้เลย</h2>
-  <p class="lede" data-r>แบบฟอร์มสมัครเรียนยังรอ URL จริง ระหว่างนี้ส่งข้อความสั้น ๆ มาที่อีเมลได้ หรือสอบถามผ่านเพจ Artron Academy</p>
+  <p class="lede" data-r>สอบถามหลักสูตรและกำหนดการได้ทางอีเมลหรือเพจ Artron Academy</p>
   <form class="qform" data-r data-subject="สอบถาม Artron Academy" action="mailto:sales@artroninnovative.co.th" method="post" enctype="text/plain">
-   <div><label for="a-name">ชื่อ</label><input id="a-name" name="name" autocomplete="name" required></div>
-   <div><label for="a-ct">อีเมล หรือ โทรศัพท์</label><input id="a-ct" name="contact" autocomplete="email" required></div>
-   <div class="full"><label for="a-msg">ข้อความ</label><textarea id="a-msg" name="message" rows="3" placeholder="สนใจหลักสูตร หรือสอบถามกำหนดการ"></textarea></div>
-   <div class="send"><button class="btn solid" type="submit">ส่งข้อความ <span aria-hidden="true">→</span></button>
-    <span class="note">ส่งผ่านอีเมล sales@artroninnovative.co.th · <span class="tbd">รอ URL แบบฟอร์มสมัคร</span></span></div>
+   <div><label for="a-name">ชื่อ (จำเป็น)</label><input id="a-name" name="name" maxlength="90" autocomplete="name" required></div>
+   <div><label for="a-ct">อีเมลหรือโทรศัพท์ (จำเป็น)</label><input id="a-ct" name="contact" maxlength="140" autocomplete="email" required></div>
+   <div class="full"><label for="a-msg">ข้อความ</label><textarea id="a-msg" name="message" maxlength="600" rows="3" placeholder="สนใจหลักสูตร หรือสอบถามกำหนดการ"></textarea></div>
+   <div class="send"><button class="btn solid" type="submit">เปิดร่างอีเมล <span aria-hidden="true">→</span></button>
+    <span class="note">ตรวจข้อความแล้วกดส่งในแอปอีเมลถึง sales@artroninnovative.co.th<br> <span class="tbd">รอลิงก์สมัครเรียน</span></span></div>
+  <div class="full fallback" hidden><button type="button" class="copy-mail">คัดลอกข้อความ</button><span role="status"></span><textarea aria-label="ข้อความสำหรับคัดลอก" readonly hidden></textarea></div>
   </form>
   <ul class="alt" data-r>
    <li><a href="https://www.facebook.com/ArtronAcademy/" target="_blank" rel="noopener">สอบถามทาง Facebook · Artron Academy ↗</a></li>
@@ -132,15 +138,15 @@
   <img class="flogo" src="../assets/artron-italic-white.svg" alt="Artron Innovative" width="132" height="36">
   <div class="num" data-r><svg class="enso" viewBox="0 0 40 40" aria-hidden="true"><path pathLength="1" filter="url(#brush)" stroke-width="2.4" d="M27.5 6.8C21 3.6 11.6 5.6 7.6 12.6 3.4 20 6.4 30.4 14.6 33.6c7.6 3 16.8-.6 19.2-8.6 1.4-4.6.4-9.8-3-13.6"/><path pathLength="1" filter="url(#brush)" stroke-width=".8" opacity=".55" d="M26 8.4C20.4 5.8 12.6 7.6 9.4 13.6 6 20 8.4 28.6 15.4 31.6c6.6 2.8 14.4-.4 16.6-7.2"/></svg></div>
   <h2 data-r style="margin-top:26px">สิ่งดี ๆ เริ่มต้น<br>จากการคุยกัน.</h2>
-  <a class="btn inv" data-r href="../contact/" style="margin-top:34px">ปรึกษาโครงการ <span>↗</span></a>
+  <a class="btn inv" data-r href="../contact/#cta" style="margin-top:34px">ปรึกษาโครงการ <span>↗</span></a>
   <div class="row">
    <div><b>Artron Innovative</b>IoT · Automation · การผลิต<br>
-    <a href="../works/">ผลงาน</a> <a href="../innovative/">Innovative</a> <a href="../about/">เกี่ยวกับ</a> <a href="../contact/">ติดต่อ</a><br>
+    <a href="../works/">ผลงาน</a> <a href="../innovative/">Innovative</a> <a href="../about/">เกี่ยวกับเรา</a> <a href="../contact/">ติดต่อ</a><br>
     <a href="https://www.factorypro.ai/" target="_blank" rel="noopener">Factory Pro ↗</a> <a href="https://www.facebook.com/ArtronInnovative" target="_blank" rel="noopener">Facebook ↗</a></div>
    <div><b>Artron Academy</b>หลักสูตรเรียนรู้การลงมือสร้าง<br>STEM · Robotics<br>
     <a href="../academy/">หน้า Academy</a> <a href="https://www.facebook.com/ArtronAcademy/" target="_blank" rel="noopener">Facebook ↗</a></div>
    <div><b>Artron Shop</b>บริษัท อาร์ทรอน ชอป จำกัด<br>อุปกรณ์อิเล็กทรอนิกส์สำหรับนักสร้าง<br>
-    <a href="https://www.artronshop.co.th/" target="_blank" rel="noopener">artronshop.co.th ↗</a> <a href="https://page.line.me/280czymm" target="_blank" rel="noopener">LINE Official ↗</a></div>
+    <a href="https://www.artronshop.co.th/" target="_blank" rel="noopener">artronshop.co.th ↗</a> <a href="https://lin.ee/JC66E7h" target="_blank" rel="noopener">LINE @artronshop ↗</a></div>
   </div>
   <div class="base"><span>37/145 หมู่ 5 ถนนติวานนท์ ปากเกร็ด นนทบุรี 11120 · +66 2 003 3688 · sales@artroninnovative.co.th</span><span>© 2026 Artron Innovative · เทคโนโลยี · มนุษย์ · ธรรมชาติ</span></div>
  </div>

@@ -382,26 +382,31 @@ nav a[aria-current="page"]{border-bottom:1px solid currentColor}
 @media(hover:hover)and (pointer:fine){.case:hover{transform:translateY(-4px)}}
 .case{transition:transform .55s var(--ease)}
 </style>
+<link rel="stylesheet" href="css/journey.css">
+<script src="js/journey.js" defer></script>
 </head>
-<body>
-<script>document.documentElement.classList.add('js')</script>
+<body class="home">
+<script>if('IntersectionObserver' in window)document.documentElement.classList.add('js');if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('still')</script>
 <a class="skip" href="#academy">ข้ามไปเนื้อหา</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="brush" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="1.6"/></filter></defs></svg>
 <header class="bar" id="bar">
  <a class="logo" href="#top" aria-label="Artron Innovative"><img class="lg1" src="assets/artron-italic-white.svg" alt="Artron" width="96" height="26"><img class="lg2" src="assets/artron-italic-ink.svg" alt="" aria-hidden="true" width="96" height="26"></a>
- <nav aria-label="เมนู"><a href="works/">ผลงาน</a><a href="innovative/">Innovative</a><a href="academy/">Academy</a><a href="about/">เกี่ยวกับ</a><a href="contact/">ติดต่อ</a></nav>
+ <a class="quick" href="contact/#cta">ปรึกษาโครงการ <span aria-hidden="true">↗</span></a>
+ <button class="menu" type="button" aria-label="เมนูหลัก" aria-expanded="false" aria-controls="primary"><i></i><i></i></button>
+ <nav id="primary" aria-label="เมนูหลัก"><a href="works/">ผลงาน</a><a href="innovative/">Innovative</a><a href="academy/">Academy</a><a href="about/">เกี่ยวกับเรา</a><a href="contact/">ติดต่อเรา <span aria-hidden="true">↗</span></a></nav>
 </header>
 <main id="top">
 <section class="hero" id="hero" aria-label="สร้างเทคโนโลยี ที่เติบโตไปพร้อมกับมนุษย์">
  <div class="stage" id="stage">
+  <div class="river" aria-hidden="true"><img src="assets/nature-interlude-s.webp" width="960" height="540" alt="" fetchpriority="high"></div>
   <canvas id="dust" aria-hidden="true"></canvas>
   <div class="vig" id="vig" aria-hidden="true"></div>
   <img class="poster" src="assets/a-dust-poster-wm2-s.webp" alt="" aria-hidden="true" width="600" height="600" fetchpriority="high">
   <div class="copy" id="copy">
-   <p class="label">ARTRON INNOVATIVE · IoT · ROBOTICS · AI</p>
+   <p class="label"><i></i>Artron Innovative <span>IoT · Robotics · AI</span></p>
    <h1 class="v"><span class="nw">สร้างเทคโนโลยี</span><span class="nw">ที่เติบโตไปพร้อมกับมนุษย์</span></h1>
    <p class="sub">ออกแบบเทคโนโลยีเพื่อเกื้อกูลคนทำงาน — เราผสาน IoT, หุ่นยนต์ และ AI เข้ากับพื้นที่จริงอย่างลงตัว เพื่อยกระดับความปลอดภัยและประสิทธิภาพในภาคอุตสาหกรรม สุขภาพ พลังงาน และวิถีเกษตร</p>
-   <div class="hl2"><a class="hcta" href="#cta">ปรึกษาโครงการ <span aria-hidden="true">→</span></a><a class="ln" href="#industries">เลือกอุตสาหกรรม</a></div>
+   <div class="hl2"><a class="hcta" href="#cta">ปรึกษาโครงการ <span aria-hidden="true">→</span></a><a class="ln" href="#industries">เลือกอุตสาหกรรม <span aria-hidden="true">↓</span></a></div>
   </div>
   <p class="settle" id="settle"><small>เชื่อมต่อ · Connect the dots</small>ฝุ่นทุกเม็ดค่อย ๆ วางตัวลง<br>เหมือนทรายที่ถูกคราดอย่างตั้งใจ</p>
   <p class="settle r" id="settle2"><small>การเดินทางเข้าสู่ภายใน · Inward</small>การเดินทางที่แท้จริง<br>คือการเดินทางเข้าสู่ภายใน</p>
@@ -412,7 +417,10 @@ nav a[aria-current="page"]{border-bottom:1px solid currentColor}
    <figure><img id="sculpt" src="assets/zen-sculpture.webp" width="1280" height="720" loading="lazy" decoding="async" alt="ริบบิ้นโลหะ แก้วสีน้ำเงิน และก้อนไม้ บนลานทรายเซน"></figure>
    <div class="rfoot"><p><span class="tag">ภาพประกอบ</span>โลหะ · แก้ว · ไม้ · ทราย</p><p></p></div>
   </div>
-  <span class="scrollhint" id="hint" aria-hidden="true"></span>
+  <div class="horizon" id="hint">
+   <a href="#academy"><span aria-hidden="true">↓</span> ไปที่ Artron Academy</a>
+   <button type="button" class="pause" aria-pressed="false"><i aria-hidden="true"></i><span>ใช้ภาพนิ่ง</span></button>
+  </div>
  </div>
 </section>
 
@@ -441,7 +449,7 @@ nav a[aria-current="page"]{border-bottom:1px solid currentColor}
   <div class="num" data-r><svg class="enso" viewBox="0 0 40 40" aria-hidden="true"><path pathLength="1" filter="url(#brush)" stroke-width="2.4" d="M27.5 6.8C21 3.6 11.6 5.6 7.6 12.6 3.4 20 6.4 30.4 14.6 33.6c7.6 3 16.8-.6 19.2-8.6 1.4-4.6.4-9.8-3-13.6"/><path pathLength="1" filter="url(#brush)" stroke-width=".8" opacity=".55" d="M26 8.4C20.4 5.8 12.6 7.6 9.4 13.6 6 20 8.4 28.6 15.4 31.6c6.6 2.8 14.4-.4 16.6-7.2"/></svg><span class="label">03 / เลือกอุตสาหกรรม</span></div>
   <h2 data-r>เริ่มต้นจาก<br>โจทย์ของคุณ</h2>
   <p class="lede" data-r>เลือกดูโซลูชันตามลักษณะงานที่คุณทำอยู่</p>
-  
+
   <ul class="ind" data-r>
    <li><a href="#i-factory"><span>04</span>โรงงาน<em>Factory Pro · PdM Box</em></a></li>
    <li><a href="#i-hospital"><span>05</span>โรงพยาบาล<em>Smart Healthcare</em></a></li>
@@ -460,7 +468,8 @@ nav a[aria-current="page"]{border-bottom:1px solid currentColor}
   <p class="lede lede2" data-r>Factory Pro เชื่อมการผลิต คลังสินค้า การบำรุงรักษา และการมองเห็นด้วย AI ไว้ในแพลตฟอร์มเดียว · PdM Box (Official Partner with SCG) ติดตั้งระบบได้ภายใน 30 นาที ตามข้อมูลผลิตภัณฑ์บน artroninnovative.co.th</p>
   <figure class="fpfig" data-r="img" style="grid-column:1/-1"><div class="mat"><img src="assets/factorypro-ui-1400-s.webp" width="1100" height="559" alt="หน้าจอ Factory Pro" loading="lazy" decoding="async"></div><figcaption class="cap">รูปจริง · หน้าจอ Factory Pro</figcaption></figure><div class="mrow" data-r style="grid-column:1/-1">
    <div><b>FacOEE</b><span>ประสิทธิภาพการผลิต</span></div><div><b>FacWMS</b><span>คลังสินค้า</span></div><div><b>FacCare</b><span>บำรุงรักษาเชิงพยากรณ์</span></div>
-   <div><b>FacZero</b><span>พลังงานและคาร์บอน</span></div><div><b>FacTWIN</b><span>Digital Twin</span></div><div><b>FacVision</b><span>ตรวจสอบด้วยภาพ AI</span></div></div><p class="ilinkrow" data-r style="grid-column:2"><a class="ilink" href="innovative/">รายละเอียด PdM Box →</a></p>
+   <div><b>FacZero</b><span>พลังงานและคาร์บอน</span></div><div><b>FacTWIN</b><span>Digital Twin</span></div><div><b>FacVision</b><span>ตรวจสอบด้วยภาพ AI</span></div></div><p class="ilinkrow" data-r style="grid-column:2"><a class="ilink" href="innovative/#pdm-box">รายละเอียด PdM Box →</a></p>
+  <div class="paths" data-r><a href="works/#factory-pro">ดูงานในโรงงาน <span aria-hidden="true">→</span></a><a href="contact/?topic=factory#cta">ปรึกษาโครงการ <span aria-hidden="true">↗</span></a></div>
  </div></div>
 </section>
 
@@ -472,6 +481,7 @@ nav a[aria-current="page"]{border-bottom:1px solid currentColor}
   <p class="lede" data-r>เพื่อแบ่งเบาภาระบุคลากร และคืนเวลาสู่การดูแลผู้คนอย่างใกล้ชิด</p>
   <p class="lede lede2" data-r>ออกแบบและพัฒนาระบบ IoT ฮาร์ดแวร์ และแอปพลิเคชันสำหรับงานในโรงพยาบาล ตั้งแต่วิเคราะห์โจทย์จนถึงติดตั้งใช้งาน</p>
   <div class="partner" data-r style="grid-column:2"><p class="label">ลูกค้ากลุ่มโรงพยาบาล</p><div class="pl"><span class="pcell"><img src="assets/clients-color/udonthani-cancer-hospital.webp" alt="Udonthani Cancer Hospital" style="--w:56px" width="56" height="57" loading="lazy"></span><span class="pcell"><img src="assets/clients-color/chiangkhong-hospital.webp" alt="โรงพยาบาลสมเด็จพระยุพราชเชียงของ" style="--w:54px" width="54" height="65" loading="lazy"></span></div></div>
+  <div class="paths" data-r><a href="works/#healthcare">ดูงานในโรงพยาบาล <span aria-hidden="true">→</span></a><a href="contact/?topic=hospital#cta">ปรึกษาโครงการ <span aria-hidden="true">↗</span></a></div>
  </div></div>
 </section>
 
@@ -483,6 +493,7 @@ nav a[aria-current="page"]{border-bottom:1px solid currentColor}
   <p class="lede" data-r>เพื่อลดต้นทุนแฝงและสร้างความยั่งยืนให้สิ่งแวดล้อม</p>
   <p class="lede lede2" data-r>Solar Power Plant Monitoring and Control System · Smart Power Monitoring · FacZero ติดตามพลังงานและคาร์บอนฟุตพรินต์ เพื่อลดต้นทุนและรายงาน ESG</p>
   <figure class="fpfig" data-r="img" style="grid-column:1/-1"><img src="assets/case-solar.webp" width="642" height="282" alt="โซลาร์ฟาร์มลอยน้ำ" loading="lazy" decoding="async" style="width:100%;aspect-ratio:642/282;object-fit:cover;filter:saturate(.8) contrast(.97) sepia(.06)"><figcaption class="cap">รูปจริง · Site Reference จาก artroninnovative.co.th</figcaption></figure>
+  <div class="paths" data-r><a href="works/#solar">ดูระบบติดตามพลังงาน <span aria-hidden="true">→</span></a><a href="contact/?topic=energy#cta">ปรึกษาโครงการ <span aria-hidden="true">↗</span></a></div>
  </div></div>
 </section>
 
@@ -493,7 +504,8 @@ nav a[aria-current="page"]{border-bottom:1px solid currentColor}
   <h2 data-r>เครือข่ายเซนเซอร์ในแปลง<br>และหุ่นยนต์ในโรงเรือน</h2>
   <p class="lede" data-r>ช่วยดูแลพืชผลให้เติบโตอย่างประณีตและกลมกลืนกับธรรมชาติ</p>
   <p class="lede lede2" data-r>AMR Robot Smart Farming สำหรับโรงปลูกพืชแนวตั้ง · ModuRa-01 แปลง RS-485 สู่ LoRaWAN ส่งข้อมูลไร้สายระยะไกล ตัวเครื่องมาตรฐาน IP68 แบตเตอรี่ใช้งานได้นานกว่าหนึ่งปีตามข้อมูลผลิตภัณฑ์ เหมาะกับการติดตามสภาพแวดล้อม</p>
-  <figure class="fpfig" data-r="img" style="grid-column:2;max-width:420px"><img src="assets/case-amr.webp" width="304" height="378" alt="แขนหุ่นยนต์ในโรงปลูกพืชแนวตั้ง" loading="lazy" decoding="async" style="width:100%;height:auto;filter:saturate(.8) contrast(.97) sepia(.06)"><figcaption class="cap">รูปจริง · จาก artroninnovative.co.th</figcaption></figure><p class="ilinkrow" data-r style="grid-column:2"><a class="ilink" href="innovative/">รายละเอียด ModuRa-01 →</a></p>
+  <figure class="fpfig" data-r="img" style="grid-column:2;max-width:420px"><img src="assets/case-amr.webp" width="304" height="378" alt="แขนหุ่นยนต์ในโรงปลูกพืชแนวตั้ง" loading="lazy" decoding="async" style="width:100%;height:auto;filter:saturate(.8) contrast(.97) sepia(.06)"><figcaption class="cap">รูปจริง · จาก artroninnovative.co.th</figcaption></figure><p class="ilinkrow" data-r style="grid-column:2"><a class="ilink" href="innovative/#modura-01">รายละเอียด ModuRa-01 →</a></p>
+  <div class="paths" data-r><a href="works/#amr">ดูงานเกษตรกรรม <span aria-hidden="true">→</span></a><a href="contact/?topic=agri#cta">ปรึกษาโครงการ <span aria-hidden="true">↗</span></a></div>
  </div></div>
 </section>
 
@@ -504,7 +516,7 @@ nav a[aria-current="page"]{border-bottom:1px solid currentColor}
   <ul class="wall" data-r><li><img src="assets/clients-color/panasonic-energy.webp" decoding="async" alt="Panasonic Energy" loading="lazy" style="--w:92px"></li><li><img src="assets/clients-color/aisin.webp" decoding="async" alt="AISIN" loading="lazy" style="--w:122px"></li><li><img src="assets/clients-color/jtekt.webp" decoding="async" alt="JTEKT" loading="lazy" style="--w:86px"></li><li><img src="assets/clients-color/toyota-tsusho.webp" decoding="async" alt="Toyota Tsusho (Thailand)" loading="lazy" style="--w:135px"></li><li><img src="assets/clients-color/km-interlab.webp" decoding="async" alt="KM Interlab" loading="lazy" style="--w:150px"></li><li><img src="assets/clients-color/nawaplastic.webp" decoding="async" alt="SCG Chemicals · NAWAPLASTIC" loading="lazy" style="--w:142px"></li><li><img src="assets/clients-color/eastwater.webp" decoding="async" alt="eastwater" loading="lazy" style="--w:127px"></li><li><img src="assets/clients-color/universal-utilities.webp" decoding="async" alt="Universal Utilities Group" loading="lazy" style="--w:130px"></li><li><img src="assets/clients-color/nt.webp" decoding="async" alt="NT" loading="lazy" style="--w:83px"></li><li><img src="assets/clients-color/arrow-energy.webp" decoding="async" alt="Arrow Energy" loading="lazy" style="--w:118px"></li><li><img src="assets/clients-color/vekin.webp" decoding="async" alt="VEKIN" loading="lazy" style="--w:108px"></li><li><img src="assets/clients-color/sensornic.webp" decoding="async" alt="SENSORNIC" loading="lazy" style="--w:129px"></li><li><img src="assets/clients-color/thai-industech.webp" decoding="async" alt="Thai Industech" loading="lazy" style="--w:58px"></li><li><img src="assets/clients-color/ibcon.webp" decoding="async" alt="IBCON" loading="lazy" style="--w:87px"></li><li><img src="assets/clients-color/kmutnb.webp" decoding="async" alt="KMUTNB" loading="lazy" style="--w:103px"></li><li><img src="assets/clients-color/payap.webp" decoding="async" alt="Payap University" loading="lazy" style="--w:115px"></li><li><img src="assets/clients-color/udonthani-cancer-hospital.webp" decoding="async" alt="Udonthani Cancer Hospital" loading="lazy" style="--w:56px"></li><li><img src="assets/clients-color/chiangkhong-hospital.webp" decoding="async" alt="โรงพยาบาลสมเด็จพระยุพราชเชียงของ" loading="lazy" style="--w:54px"></li></ul>
   <p class="cap2">โลโก้และเครื่องหมายการค้าเป็นลิขสิทธิ์ของเจ้าของแต่ละราย</p>
   <div class="partner" data-r><p class="label">Official Partner</p><div class="pl"><span class="pcell"><img src="assets/clients-color/scg.webp" decoding="async" alt="SCG" style="--w:96px"></span><p>PdM Box – Official Partner with SCG · ระบบบำรุงรักษาเชิงพยากรณ์ที่เชื่อมกับ Factory PRO</p></div></div>
-  <div class="partner" data-r><p class="label">มาตรฐาน</p><div class="pl"><span class="pcell"><img src="assets/iso-29110.webp" alt="TÜV SÜD · ISO/IEC 29110" width="96" height="80" loading="lazy" decoding="async" style="--w:96px"></span><p>ISO/IEC 29110 · รับรองโดย TÜV SÜD</p></div></div>
+  <div class="partner" data-r><p class="label">มาตรฐาน</p><div class="pl"><span class="pcell"><img src="assets/iso-29110.webp" alt="TÜV SÜD · ISO/IEC 29110" width="96" height="80" loading="lazy" decoding="async" style="--w:96px"></span><p>ISO/IEC 29110 · TÜV SÜD <span class="tbd">รอยืนยันส่วนย่อย</span></p></div></div>
  </div>
 </section>
 
@@ -514,14 +526,15 @@ nav a[aria-current="page"]{border-bottom:1px solid currentColor}
   <h2 data-r>เล่าโจทย์<br>ในอุตสาหกรรมของคุณ.</h2>
   <p class="lede" data-r>ระบุอุตสาหกรรมและโจทย์สั้น ๆ ทีมที่เกี่ยวข้องจะติดต่อกลับ</p>
   <form class="qform" data-r data-subject="ปรึกษาโครงการ" action="mailto:sales@artroninnovative.co.th" method="post" enctype="text/plain">
-   <div><label for="f-name">ชื่อ</label><input id="f-name" name="name" autocomplete="name" required></div>
-   <div><label for="f-co">บริษัท / หน่วยงาน</label><input id="f-co" name="company" autocomplete="organization"></div>
-   <div><label for="f-ct">โทรศัพท์ หรือ อีเมล</label><input id="f-ct" name="contact" autocomplete="email" required></div>
-   <div><label for="f-ind">อุตสาหกรรม</label><input id="f-ind" name="industry" placeholder="เช่น โรงงาน · พลังงาน"></div>
-   <div class="full"><label for="f-msg">โจทย์โดยย่อ</label><textarea id="f-msg" name="message" rows="3"></textarea></div>
-   <div class="send"><button class="btn solid" type="submit">ปรึกษาโครงการ <span aria-hidden="true">→</span></button><span class="note">ส่งผ่านอีเมล sales@artroninnovative.co.th · <span class="tbd">ฟอร์มจริงรอเชื่อมระบบ</span></span></div>
+   <div><label for="f-name">ชื่อ (จำเป็น)</label><input id="f-name" name="name" maxlength="90" autocomplete="name" required></div>
+   <div><label for="f-co">บริษัท / หน่วยงาน</label><input id="f-co" name="company" maxlength="100" autocomplete="organization"></div>
+   <div><label for="f-ct">โทรศัพท์หรืออีเมล (จำเป็น)</label><input id="f-ct" name="contact" maxlength="140" autocomplete="email" required></div>
+   <div><label for="f-ind">อุตสาหกรรม</label><input id="f-ind" name="industry" maxlength="100" placeholder="เช่น โรงงาน · พลังงาน"></div>
+   <div class="full"><label for="f-msg">โจทย์โดยย่อ</label><textarea id="f-msg" name="message" maxlength="600" rows="3"></textarea></div>
+   <div class="send"><button class="btn solid" type="submit">เปิดร่างอีเมล <span aria-hidden="true">→</span></button><span class="note">ตรวจข้อความแล้วกดส่งในแอปอีเมลถึง sales@artroninnovative.co.th<br> <span class="tbd">รอเชื่อมระบบรับข้อมูล</span></span></div>
+  <div class="full fallback" hidden><button type="button" class="copy-mail">คัดลอกข้อความ</button><span role="status"></span><textarea aria-label="ข้อความสำหรับคัดลอก" readonly hidden></textarea></div>
   </form>
-  <ul class="alt" data-r><li><a href="mailto:sales@artroninnovative.co.th?subject=%E0%B8%82%E0%B8%AD%E0%B9%80%E0%B8%94%E0%B9%82%E0%B8%A1%20Factory%20Pro">ขอเดโม Factory Pro <span>อีเมล ↗</span></a></li><li>ดาวน์โหลด Company Profile <span class="tbd">รอไฟล์ PDF</span></li><li><a href="https://page.line.me/280czymm" target="_blank" rel="noopener">Artron Innovative LINE Official <span>↗</span></a></li></ul>
+  <ul class="alt" data-r><li><a href="mailto:sales@artroninnovative.co.th?subject=%E0%B8%82%E0%B8%AD%E0%B9%80%E0%B8%94%E0%B9%82%E0%B8%A1%20Factory%20Pro">ขอเดโม Factory Pro <span>อีเมล ↗</span></a></li><li>ดาวน์โหลด Company Profile <span class="tbd">รอไฟล์ PDF</span></li><li><a href="https://page.line.me/280czymm" target="_blank" rel="noopener">LINE Artron Innovative <span>↗</span></a></li></ul>
  </div></div>
 </section>
 </main>
@@ -534,15 +547,15 @@ nav a[aria-current="page"]{border-bottom:1px solid currentColor}
    <div class="linfo" data-r>
     <dl>
      <div><dt>ที่อยู่</dt><dd>37/145 หมู่ 5 ซอยโรงเรียนสวนกุหลาบนนทบุรี<br>ถนนติวานนท์ ต.ปากเกร็ด อ.ปากเกร็ด<br>จ.นนทบุรี 11120</dd></div>
-     <div><dt>เวลาทำการ</dt><dd>เปิด 09:00 น.</dd></div>
+     <div><dt>เวลาทำการ</dt><dd>เปิด 09:00 น. <span class="tbd">รอยืนยันเวลาปิด</span></dd></div>
      <div><dt>โทร</dt><dd><a href="tel:+6620033688">+66 2 003 3688</a></dd></div>
      <div><dt>อีเมล</dt><dd><a href="mailto:sales@artroninnovative.co.th">sales@artroninnovative.co.th</a></dd></div>
     </dl>
     <div class="acts"><a class="btn solid" href="https://www.google.com/maps/dir/?api=1&amp;destination=13.910194,100.511081" target="_blank" rel="noopener">นำทาง <span>↗</span></a><a class="btn" href="https://www.google.com/maps?q=13.910194,100.511081" target="_blank" rel="noopener">เปิดใน Google Maps</a></div>
    </div>
   </div>
-  <div class="gmap" data-r><div class="row"><p class="label">Google Maps · 13.910194, 100.511081</p><p class="cap" style="margin:0">แตะเพื่อดูแผนที่สีจริง</p></div>
-   <div class="frame"><iframe src="https://www.google.com/maps?q=13.910194,100.511081&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="แผนที่ Artron Innovative บน Google Maps" allowfullscreen></iframe></div></div>
+  <div class="gmap" data-r><div class="row"><p class="label">Google Maps · 13.910194, 100.511081</p><button type="button" class="map-load btn" aria-expanded="false">โหลดแผนที่จาก Google Maps</button></div>
+   <div class="frame" hidden><iframe data-map="https://www.google.com/maps?q=13.910194,100.511081&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="แผนที่ Artron Innovative บน Google Maps" allowfullscreen></iframe></div></div>
  </div>
 </section>
 <footer class="foot dark" id="contact">
@@ -550,11 +563,11 @@ nav a[aria-current="page"]{border-bottom:1px solid currentColor}
   <img class="flogo" src="assets/artron-italic-white.svg" alt="Artron Innovative">
   <div class="num" data-r><svg class="enso" viewBox="0 0 40 40" aria-hidden="true"><path pathLength="1" filter="url(#brush)" stroke-width="2.4" d="M27.5 6.8C21 3.6 11.6 5.6 7.6 12.6 3.4 20 6.4 30.4 14.6 33.6c7.6 3 16.8-.6 19.2-8.6 1.4-4.6.4-9.8-3-13.6"/><path pathLength="1" filter="url(#brush)" stroke-width=".8" opacity=".55" d="M26 8.4C20.4 5.8 12.6 7.6 9.4 13.6 6 20 8.4 28.6 15.4 31.6c6.6 2.8 14.4-.4 16.6-7.2"/></svg></div>
   <h2 data-r style="margin-top:26px">สิ่งดี ๆ เริ่มต้น<br>จากการคุยกัน.</h2>
-  <a class="btn inv" data-r href="mailto:sales@artroninnovative.co.th" style="margin-top:34px">ปรึกษาโครงการ <span>↗</span></a>
+  <a class="btn inv" data-r href="#cta" style="margin-top:34px">ปรึกษาโครงการ <span>↗</span></a>
   <div class="row">
-   <div><b>Artron Innovative</b>IoT · Automation · การผลิต<br><a href="works/">ผลงาน</a> <a href="innovative/">Innovative</a> <a href="about/">เกี่ยวกับ</a> <a href="contact/">ติดต่อ</a><br><a href="https://www.factorypro.ai/" target="_blank" rel="noopener">Factory Pro ↗</a> <a href="https://www.facebook.com/ArtronInnovative" target="_blank" rel="noopener">Facebook ↗</a></div>
+   <div><b>Artron Innovative</b>IoT · Automation · การผลิต<br><a href="works/">ผลงาน</a> <a href="innovative/">Innovative</a> <a href="about/">เกี่ยวกับเรา</a> <a href="contact/">ติดต่อ</a><br><a href="https://www.factorypro.ai/" target="_blank" rel="noopener">Factory Pro ↗</a> <a href="https://www.facebook.com/ArtronInnovative" target="_blank" rel="noopener">Facebook ↗</a></div>
    <div><b>Artron Academy</b>หลักสูตรเรียนรู้การลงมือสร้าง<br>STEM · Robotics<br><a href="academy/">หน้า Academy</a> <a href="https://www.facebook.com/ArtronAcademy/" target="_blank" rel="noopener">Facebook ↗</a></div>
-   <div><b>Artron Shop</b>บริษัท อาร์ทรอน ชอป จำกัด<br>อุปกรณ์อิเล็กทรอนิกส์สำหรับนักสร้าง<br><a href="https://www.artronshop.co.th/">artronshop.co.th ↗</a> <a href="https://page.line.me/280czymm">LINE Official ↗</a></div>
+   <div><b>Artron Shop</b>บริษัท อาร์ทรอน ชอป จำกัด<br>อุปกรณ์อิเล็กทรอนิกส์สำหรับนักสร้าง<br><a href="https://www.artronshop.co.th/">artronshop.co.th ↗</a> <a href="https://lin.ee/JC66E7h" target="_blank" rel="noopener">LINE @artronshop ↗</a></div>
   </div>
   <div class="base"><span>37/145 หมู่ 5 ถนนติวานนท์ ปากเกร็ด นนทบุรี 11120 · +66 2 003 3688 · sales@artroninnovative.co.th</span><span>© 2026 Artron Innovative · เทคโนโลยี · มนุษย์ · ธรรมชาติ</span></div>
  </div>
@@ -572,46 +585,59 @@ addEventListener('load',revealNear);
 const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,seg=(p,a,b)=>ease(cl((p-a)/(b-a)));
 const hero=D.getElementById('hero'),copy=D.getElementById('copy'),settle=D.getElementById('settle'),paper=D.getElementById('paper'),reveal=D.getElementById('reveal'),sculpt=D.getElementById('sculpt'),hint=D.getElementById('hint'),bar=D.getElementById('bar'),vig=D.getElementById('vig');
 const natimg=D.getElementById('natimg'),nature=D.getElementById('nature'),wsimg=D.getElementById('wsimg');
-let target=0,hp=0,cp=0,ctarget=0;window.__hero={p:0};
-function prog(el){const r=el.getBoundingClientRect(),t=el.offsetHeight-innerHeight;return cl(-r.top/t)}
+let target=0,hp=0;window.__hero={p:0};
+function prog(el){
+ const r=el.getBoundingClientRect(),stageHeight=D.getElementById('stage').offsetHeight;
+ const offset=Math.max(0,stageHeight-innerHeight),t=el.offsetHeight-stageHeight;
+ return t>0?cl((-r.top-offset)/t):0
+}
 function onScroll(){target=prog(hero);
  const darkAt=y=>{for(const el of [hero,nature,D.querySelector('.strip'),D.querySelector('.acad-path'),D.getElementById('contact')].filter(Boolean)){const b=el.getBoundingClientRect();if(b.top<=y&&b.bottom>y)return el}return null};
- const el=darkAt(40);bar.classList.toggle('lt',!el||(el===hero&&hp>.86))}
+ const el=darkAt(40);bar.classList.toggle('lt',!el||(el===hero&&(hp>.86||reveal.getBoundingClientRect().top<40&&D.documentElement.classList.contains('still'))))}
 addEventListener('scroll',()=>{onScroll();revealNear()},{passive:true});onScroll();revealNear();
+let needsFrame=false;
+function queueFrame(){if(!needsFrame){needsFrame=true;requestAnimationFrame(frame)}}
 function frame(){
- hp+=(target-hp)*(RM?1:.075);window.__hero.p=hp;
+ needsFrame=false;
+ if(D.documentElement.classList.contains('still')){
+  hp=window.__hero.p=0;if(hint.inert){hint.inert=false;copy.querySelector('.hl2').inert=false}onScroll();return;
+ }
+ if(Math.abs(target-hp)<.0001)hp=target;
+ hp+=(target-hp)*(RM||Math.abs(target-hp)>.5?1:.13);window.__hero.p=hp;
  const p=hp;
  copy.style.opacity=1-seg(p,.05,.15);copy.style.transform='translateY('+(-24*seg(p,.05,.15))+'px)';
- const mob=innerWidth<861,s=seg(p,.43,.5)*(1-seg(p,.58,.63));settle.style.opacity=s;settle.style.transform=(mob?'':'translateY(-50%) ')+'translateY('+(10*(1-seg(p,.43,.5)))+'px)';
+ const mob=innerWidth<=860,s=seg(p,.43,.5)*(1-seg(p,.58,.63));settle.style.opacity=s;settle.style.transform=(mob?'':'translateY(-50%) ')+'translateY('+(10*(1-seg(p,.43,.5)))+'px)';
  const s2=seg(p,.64,.7)*(1-seg(p,.77,.8)),st2=D.getElementById('settle2');st2.style.opacity=s2;st2.style.transform=(mob?'':'translateY(-50%) ')+'translateY('+(10*(1-seg(p,.64,.7)))+'px)';
  const gl=D.documentElement.classList.contains('gl');
  const L=gl?seg(p,.955,.99):seg(p,.9,.94);paper.style.opacity=L;D.getElementById('dust').style.opacity=1-(gl?seg(p,.965,1):seg(p,.92,.96));
  const R=gl?seg(p,.9,.965):seg(p,.9,.985),Hd=gl?seg(p,.94,.99):R;reveal.style.opacity=1;sculpt.style.opacity=R;sculpt.style.filter='blur('+(6*(1-R)).toFixed(2)+'px)';sculpt.style.transform='scale('+(1.02-.02*R)+')';
  reveal.querySelector('.head').style.opacity=Hd;reveal.querySelector('.rfoot').style.opacity=Hd;reveal.querySelector('.head').style.transform='translateY('+(12*(1-Hd))+'px)';
  vig.style.opacity=gl?seg(p,.3,.45)*(1-seg(p,.8,.9)):0;
- hint.style.opacity=1-seg(p,0,.06);
- if(hp>.86!==bar._l){bar._l=hp>.86;onScroll()}
+ hint.style.opacity=1-seg(p,.05,.15);
+ const hidden=p>=.12;
+ if(hint.inert!==hidden){hint.inert=hidden;copy.querySelector('.hl2').inert=hidden}
+ D.querySelector('.river').style.opacity=1-seg(p,.045,.24);
+ if((hp>.86)!==bar._l){bar._l=hp>.86;onScroll()}
  /* gentle parallax */
  if(!RM&&nature){const r=nature.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight){const t=(r.top+r.height)/(innerHeight+r.height);natimg.style.transform='translateY('+((t-.5)*6)+'%) scale(1.04)'}
 }if(!RM&&wsimg){const w=wsimg.parentElement.getBoundingClientRect();if(w.bottom>0&&w.top<innerHeight){const t=(w.top+w.height)/(innerHeight+w.height);wsimg.style.transform='translateY('+((t-.5)*10)+'%)'}}
- requestAnimationFrame(frame)}
-requestAnimationFrame(frame);
+ if(hp!==target)queueFrame()}
+addEventListener('scroll',queueFrame,{passive:true});
+addEventListener('resize',()=>{onScroll();queueFrame()});
+addEventListener('scenechange',()=>{onScroll();queueFrame()});
+queueFrame();
 })();
-</script>
-<script>
-document.querySelectorAll('form.qform').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();const d=new FormData(f),sub=f.dataset.subject||'ปรึกษาโครงการ';
- const body=[...d.entries()].map(([k,v])=>k+': '+v).join('\n');location.href='mailto:sales@artroninnovative.co.th?subject='+encodeURIComponent(sub+(d.get('company')?' · '+d.get('company'):''))+'&body='+encodeURIComponent(body)}));
 </script>
 <script>
 function VARIANT(p,seg){const v=seg(p,.05,.95);document.querySelectorAll('#academy .bs').forEach(x=>x.style.setProperty('--d',(1-v).toFixed(4)));const th=innerWidth<861?[.12,.45,.78]:[.2,.5,.82];document.querySelectorAll('#academy .nd').forEach((n,i)=>n.classList.toggle('on',v>=th[i]-.04));document.querySelectorAll('#academy .stg').forEach((s,i)=>s.classList.toggle('on',v>=th[i]-.04))}
 (()=>{const sec=document.getElementById('academy');if(!sec)return;const vis=sec.querySelector('.avis'),RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,seg=(p,a,b)=>ease(cl((p-a)/(b-a)));
 const stg=[...sec.querySelectorAll('.stg')];let last=-1;
-function prog(){if(RM)return 1;const r=vis.getBoundingClientRect(),vh=innerHeight;return cl((vh*.88-r.top)/(Math.max(r.height,320)*.75+vh*.2))}
+function prog(){if(RM||document.documentElement.classList.contains('still'))return 1;const r=vis.getBoundingClientRect(),vh=innerHeight;return cl((vh*.88-r.top)/(Math.max(r.height,320)*.75+vh*.2))}
 function upd(){const p=prog();if(Math.abs(p-last)<.002)return;last=p;window.__acadP=p;VARIANT(p,seg)}
-function tick(){upd();requestAnimationFrame(tick)}
-const io=new IntersectionObserver(es=>{es.forEach(e=>{vis._vis=e.isIntersecting})},{rootMargin:'200px 0px'});io.observe(vis);
-(function loop(){if(vis._vis||last<0)upd();requestAnimationFrame(loop)})();
+
+
+addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);addEventListener('scenechange',upd);upd();
 })();
 </script>
 
@@ -631,7 +657,7 @@ if(!RM){D.querySelectorAll('.btn,.hcta,.alink,.ilink').forEach(el=>{el.classList
 <script type="importmap">{"imports":{"three":"./assets/three.module.min.js"}}</script>
 <script type="module">
 let booted=false;
-async function boot(late){if(booted)return;booted=true;window.__late=late;const THREE=await import('three');
+async function boot(late){if(booted||document.documentElement.classList.contains('still')||scrollY>document.getElementById('hero').offsetHeight)return;booted=true;window.__late=late;const THREE=await import('three');
 THREE.ColorManagement.enabled=false;
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,mobile=innerWidth<861,N=mobile?14000:38000,cv=document.getElementById('dust');
 const cl=x=>Math.min(1,Math.max(0,x)),sm=(a,b,x)=>{const t=cl((x-a)/(b-a));return t*t*(3-2*t)},seg=(p,a,b)=>{const t=cl((p-a)/(b-a));return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2},lerp=(a,b,t)=>a+(b-a)*t;
@@ -676,7 +702,8 @@ for(let i=0;i<N;i++){const r=R();rnd[i]=r;const k=(R()*gn|0)*2;
  else{let x,z,t=0;do{x=(R()-.5)*20;z=-7+R()*12.5;const F=field(x,z);const fr=F*FREQ-Math.floor(F*FREQ);if(F>0.05&&(fr<.14||fr>.94))break}while(++t<40);
   Z.set([x,GY+.015,z],i*3);del[i]=cl((Math.hypot(x,z+.3))/10)*.55+R()*.08;kind[i]=0}}
 let renderer;try{renderer=new THREE.WebGLRenderer({canvas:cv,antialias:!mobile,alpha:false,powerPreference:'high-performance'})}catch(e){}
-if(renderer&&!RM){document.documentElement.classList.add('gl');const DPR=Math.min(devicePixelRatio||1,mobile?1.5:1.75);renderer.setPixelRatio(DPR);
+if(!renderer){window.stillFallback();return}
+if(renderer&&!RM){document.documentElement.classList.add('gl');dispatchEvent(new Event('scenechange'));const DPR=Math.min(devicePixelRatio||1,mobile?1.5:1.75);renderer.setPixelRatio(DPR);
 renderer.outputColorSpace=THREE.LinearSRGBColorSpace;
 const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(35,1,.1,120);cam.position.set(0,0,15);
 const BG0=new THREE.Color(0x0a0a0a),BG1=new THREE.Color(0xf4f3ef),bg=new THREE.Color();renderer.setClearColor(BG0,1);
@@ -864,9 +891,12 @@ fragmentShader:`uniform float uA,uDay;varying float vA;void main(){float r=lengt
 motes.renderOrder=5;scene.add(motes);
 /* ---------- sizing / camera ---------- */
 const lbls=[...document.querySelectorAll('.slabel')];
-function size(){const w=cv.clientWidth,h=cv.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();
- const vw=9.46*cam.aspect;U.uOff.value.set(mobile?0:Math.min(vw*.2,3.6),mobile?1.5:-.1,0);U.uSc.value=mobile?.58:1}
-size();addEventListener('resize',size);
+function size(){const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();
+ const vw=9.46*cam.aspect;
+ const box=document.querySelector('.poster').getBoundingClientRect();
+ const dx=(box.left+box.width/2)/w-.5,dy=.5-(box.top+box.height/2)/h;
+ U.uOff.value.set(dx*vw,dy*9.46,0);U.uSc.value=9.46*box.width/h*.64/5.7}
+size();addEventListener('resize',size);addEventListener('scenechange',size);document.fonts.ready.then(size);
 const C0=new THREE.Vector3(0,0,15),L0=new THREE.Vector3(0,0,0);
 const C1=mobile?new THREE.Vector3(0,2.2,25):new THREE.Vector3(0,1.15,11.4),L1=new THREE.Vector3(0,-.62,-.9);
 const C2=mobile?new THREE.Vector3(0,2.,23.5):new THREE.Vector3(0,1.,10.8),L2=new THREE.Vector3(0,-.58,-.9);
@@ -884,7 +914,7 @@ function solveFrame(){const im=document.getElementById('sculpt');if(!im)return;c
   a.copy(P0).project(c);bb.copy(P1).project(c);const W=innerWidth,Hh=innerHeight;const s0=[(a.x*.5+.5)*W,(-a.y*.5+.5)*Hh],s1=[(bb.x*.5+.5)*W,(-bb.y*.5+.5)*Hh];
   const cs=Math.hypot(s1[0]-s0[0],s1[1]-s0[1]);if(!(cs>0)||!(ts>0))break;dist=Math.min(30,Math.max(1.5,dist*Math.pow(cs/ts,.8)));const wpp=2*dist*Math.tan(c.fov*Math.PI/360)/Hh;
   off.x+=((s0[0]+s1[0])/2-tm[0])*wpp*.8;off.y-=((s0[1]+s1[1])/2-tm[1])*wpp*.8}
- if(!isFinite(dist+off.x+off.y))return;L4.copy(M).add(off);C4.copy(L4).addScaledVector(dir,dist);window.__fr={C4:C4.toArray(),L4:L4.toArray(),ts,tm,T0,T1}}
+ if(!isFinite(dist+off.x+off.y))return;L4.copy(M).add(off);C4.copy(L4).addScaledVector(dir,dist);}
 
 /* ---------- mouse: repel + raked trail ---------- */
 const ray=new THREE.Raycaster(),plane=new THREE.Plane(new THREE.Vector3(0,1,0),-GY),hit=new THREE.Vector3(),ndc=new THREE.Vector2();let last=null,mouseOn=false;
@@ -896,7 +926,7 @@ function trail(){ if(!mouseOn)return;ray.setFromCamera(ndc,cam);
   last=[u,vv]}}
 /* ---------- loop ---------- */
 const t0=performance.now()-(window.__late?3600:0);let vis=true,frameN=0;new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(cv);
-(function loop(now){requestAnimationFrame(loop);if(!vis||document.hidden)return;const t=(now-t0)/1000,p=window.__hero.p;frameN++;
+(function loop(now){requestAnimationFrame(loop);if(!vis||document.hidden||document.documentElement.classList.contains('still'))return;const t=(now-t0)/1000,p=window.__hero.p;frameN++;
  /* timeline */
  const A=cl((p-.07)/.2),B=cl((p-.25)/.22),Gd=seg(p,.36,.5),Dr=sC*sm(.41,.6,p)+(1-sC)*sm(.6,.73,p),Mo=sm(.6,.76,p),Day=seg(p,.8,.92),Cm=seg(p,.22,.55),Dl=seg(p,.5,.66),In=seg(p,.7,.88);
  GU.uM.value=Mo*(1.-.9*seg(p,.84,.95));
@@ -921,8 +951,8 @@ const t0=performance.now()-(window.__late?3600:0);let vis=true,frameN=0;new Inte
 
 }
 /* the still poster is the first paint; WebGL starts on first interaction or once the page is idle */
-const go=()=>boot(true);['pointerdown','keydown','wheel','touchstart','scroll'].forEach(ev=>addEventListener(ev,go,{once:true,passive:true}));
-addEventListener('load',()=>setTimeout(()=>(window.requestIdleCallback||setTimeout)(()=>boot(true),{timeout:1500}),3200));
+const go=()=>boot(true).catch(()=>window.stillFallback());addEventListener('scenechange',go);['pointerdown','keydown','wheel','touchstart','scroll'].forEach(ev=>addEventListener(ev,go,{once:true,passive:true}));
+addEventListener('load',()=>setTimeout(()=>(window.requestIdleCallback||setTimeout)(go,{timeout:1500}),3200));
 </script>
 </body>
 </html>
