@@ -9,27 +9,33 @@
 <meta name="description" content="ผลงานจริงของ Artron Innovative: ระบบติดตามพลังงานแสงอาทิตย์, AMR Smart Farming, Factory Pro, PdM Box, ModuRa-01 และงาน IoT ในโรงพยาบาล">
 <link rel="icon" href="../assets/artron-italic-ink.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/anuphan-1.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../assets/nature-interlude.webp" as="image">
+<link rel="preload" href="../assets/nature-interlude.webp" as="image" media="(min-width: 861px)">
 <link rel="stylesheet" href="../css/site.css">
 
+<link rel="stylesheet" href="../css/journey.css">
+<script src="../js/journey.js" defer></script>
 </head>
 <body class="sub">
-<script>document.documentElement.classList.add('js')</script>
+<script>if('IntersectionObserver' in window)document.documentElement.classList.add('js');if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('still')</script>
 <a class="skip" href="#content">ข้ามไปเนื้อหา</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="brush" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="1.6"/></filter></defs></svg>
 <header class="bar" id="bar">
  <a class="logo" href="../" aria-label="Artron Innovative"><img class="lg1" src="../assets/artron-italic-white.svg" alt="Artron" width="96" height="26"><img class="lg2" src="../assets/artron-italic-ink.svg" alt="" aria-hidden="true" width="96" height="26"></a>
- <nav aria-label="เมนู"><a href="../works/" aria-current="page">ผลงาน</a><a href="../innovative/">Innovative</a><a href="../academy/">Academy</a><a href="../about/">เกี่ยวกับ</a><a href="../contact/">ติดต่อ</a></nav>
+ <a class="quick" href="../contact/#cta">ปรึกษาโครงการ <span aria-hidden="true">↗</span></a>
+ <button class="menu" type="button" aria-label="เมนูหลัก" aria-expanded="false" aria-controls="primary"><i></i><i></i></button>
+ <nav id="primary" aria-label="เมนูหลัก"><a href="../works/" aria-current="page">ผลงาน</a><a href="../innovative/">Innovative</a><a href="../academy/">Academy</a><a href="../about/">เกี่ยวกับเรา</a><a href="../contact/">ติดต่อเรา <span aria-hidden="true">↗</span></a></nav>
 </header>
 <main id="top">
-<section class="subhero editorial works" id="hero" aria-label="งานจากหน้างานจริง.">
- <div class="scene-tilt"> <img class="scene" src="../assets/nature-interlude.webp" alt="" width="1280" height="720" fetchpriority="high" decoding="async" aria-hidden="true"></div>
+<section class="subhero editorial works" id="hero" aria-label="ผลงานของเรา.">
+ <div class="scene-tilt"> <picture><source media="(max-width: 860px)" srcset="../assets/nature-interlude-s.webp"><img class="scene" src="../assets/nature-interlude.webp" alt="" width="1280" height="720" fetchpriority="high" decoding="async" aria-hidden="true"></picture></div>
  <div class="scrim" aria-hidden="true"></div>
  <div class="sh-copy">
   <p class="label">01 / ผลงาน</p>
-  <h1>งานจากหน้างานจริง.</h1>
-  <p class="sub">รวบรวมเฉพาะโครงการและผลิตภัณฑ์ที่มีอยู่ในข้อมูลเดิม ไม่ใส่ตัวเลขที่ยังไม่มีแหล่งอ้างอิง</p>
+  <h1>ผลงานของเรา.</h1>
+  <p class="sub">จากแปลงปลูกพืชถึงสายการผลิต ลองดูว่าเราออกแบบเทคโนโลยีให้เข้ากับแต่ละพื้นที่อย่างไร</p>
+  <div class="jumps"><a href="#works">ดูผลงาน <span aria-hidden="true">↓</span></a></div>
  </div>
+ <div class="chapter" aria-hidden="true">01 <i></i> 05</div>
 </section>
 <div id="content">
 
@@ -37,11 +43,11 @@
  <div class="wrap">
   <div class="intro">
    <div class="num" data-r><svg class="enso" viewBox="0 0 40 40" aria-hidden="true"><path pathLength="1" filter="url(#brush)" stroke-width="2.4" d="M27.5 6.8C21 3.6 11.6 5.6 7.6 12.6 3.4 20 6.4 30.4 14.6 33.6c7.6 3 16.8-.6 19.2-8.6 1.4-4.6.4-9.8-3-13.6"/><path pathLength="1" filter="url(#brush)" stroke-width=".8" opacity=".55" d="M26 8.4C20.4 5.8 12.6 7.6 9.4 13.6 6 20 8.4 28.6 15.4 31.6c6.6 2.8 14.4-.4 16.6-7.2"/></svg><span class="label">01 / ผลงาน</span></div>
-   <h2 data-r>งานที่ทำอยู่จริง<br>บนหน้างาน</h2>
-   <p class="lede" data-r>รวบรวมจากหน้าเว็บเดิมและข้อมูลผลิตภัณฑ์ที่มีแหล่งอ้างอิงแล้ว ตัวเลขผลลัพธ์ของแต่ละเคสที่ยังไม่มีหลักฐาน จะทำเครื่องหมายไว้ชัดเจน</p>
+   <h2 data-r>เลือกดูผลงาน<br>ตามอุตสาหกรรม</h2>
+   <div class="work-filter" role="group" aria-label="เลือกอุตสาหกรรม" hidden><button type="button" data-filter="all" aria-pressed="true">ทั้งหมด</button><button type="button" data-filter="factory" aria-pressed="false">โรงงาน</button><button type="button" data-filter="hospital" aria-pressed="false">โรงพยาบาล</button><button type="button" data-filter="energy" aria-pressed="false">พลังงาน</button><button type="button" data-filter="agri" aria-pressed="false">เกษตรกรรม</button><span role="status"></span></div>
   </div>
 
-  <article class="case" id="solar">
+  <article class="case" id="solar" data-industry="energy">
    <figure data-r="img">
     <img src="../assets/case-solar.webp" width="642" height="282" alt="โซลาร์ฟาร์มลอยน้ำ" loading="lazy" decoding="async">
     <figcaption class="cap">รูปจริง · Site Reference จาก artroninnovative.co.th</figcaption>
@@ -53,11 +59,11 @@
     <p class="ds">Smart Power Monitoring · FacZero ติดตามพลังงานและคาร์บอนฟุตพรินต์ เพื่อลดต้นทุนและรายงาน ESG</p>
     <p class="srcnote">ที่มาของคำอธิบาย · artroninnovative.co.th และโมดูล FacZero บน Factory Pro</p>
     <p><span class="wait">รอข้อมูลเคส</span> ยังไม่มีตัวเลขผลลัพธ์หรือรายละเอียดไซต์ที่เปิดเผยได้</p>
-    <p><a class="alink" href="../innovative/">โมดูล FacZero บนหน้า Innovative →</a></p>
+    <p><a class="alink" href="../innovative/#faczero">ดูโมดูล FacZero →</a></p>
    </div>
   </article>
 
-  <article class="case rev" id="amr">
+  <article class="case rev" id="amr" data-industry="agri">
    <div class="copy" data-r>
     <p class="label">เกษตรกรรมแม่นยำ · Smart Agriculture</p>
     <h3>AMR Robot Smart Farming</h3>
@@ -71,7 +77,7 @@
    </figure>
   </article>
 
-  <article class="case" id="factory-pro">
+  <article class="case" id="factory-pro" data-industry="factory">
    <figure data-r="img">
     <div class="mat"><img src="../assets/factorypro-ui-1400-s.webp" width="1100" height="559" alt="หน้าจอ Factory Pro" loading="lazy" decoding="async"></div>
     <figcaption class="cap">รูปจริง · หน้าจอ Factory Pro</figcaption>
@@ -83,11 +89,11 @@
     <p class="ds">โมดูลในแพลตฟอร์ม: FacOEE (ประสิทธิภาพการผลิต) · FacWMS (คลังสินค้า) · FacCare (บำรุงรักษาเชิงพยากรณ์) · FacZero (พลังงานและคาร์บอน) · FacTWIN (Digital Twin) · FacVision (ตรวจสอบด้วยภาพ AI)</p>
     <p class="srcnote">ที่มา · หน้าจอและคำอธิบายโมดูลจากงานเดิม และ factorypro.ai</p>
     <p><span class="wait">รอข้อมูลเคส</span> ยังไม่มีตัวเลข OEE หรือผลลัพธ์หน้างานที่เปิดเผยได้</p>
-    <p><a class="alink" href="../innovative/">รายละเอียดแพลตฟอร์ม →</a> · <a class="alink" href="https://www.factorypro.ai/" target="_blank" rel="noopener">factorypro.ai ↗</a></p>
+    <p><a class="alink" href="../innovative/#factory-pro">รายละเอียดแพลตฟอร์ม →</a> · <a class="alink" href="https://www.factorypro.ai/" target="_blank" rel="noopener">factorypro.ai ↗</a></p>
    </div>
   </article>
 
-  <article class="case rev" id="pdm">
+  <article class="case rev" id="pdm" data-industry="factory">
    <div class="copy" data-r>
     <p class="label">บำรุงรักษาเชิงพยากรณ์ · Official Partner</p>
     <h3>PdM Box</h3>
@@ -95,7 +101,7 @@
     <p class="ds">ติดตั้งระบบได้ภายใน 30 นาที ตามข้อมูลผลิตภัณฑ์บน artroninnovative.co.th</p>
     <p class="srcnote">ตามข้อมูลผลิตภัณฑ์ · artroninnovative.co.th</p>
     <p><span class="wait">รอข้อมูลเคส</span> ยังไม่มีตัวเลขชั่วโมงหยุดเครื่องหรือผลลัพธ์หลังติดตั้งที่อ้างอิงได้</p>
-    <p><a class="alink" href="../innovative/">รายละเอียด PdM Box →</a></p>
+    <p><a class="alink" href="../innovative/#pdm-box">รายละเอียด PdM Box →</a></p>
    </div>
    <figure data-r>
     <p class="label">Official Partner</p>
@@ -103,7 +109,7 @@
    </figure>
   </article>
 
-  <article class="case" id="modura">
+  <article class="case" id="modura" data-industry="agri energy">
    <figure data-r="img">
     <img src="../assets/case-solar-cabinet.webp" width="800" height="600" alt="ตู้ควบคุมและอุปกรณ์ในงานพลังงาน" loading="lazy" decoding="async">
     <figcaption class="cap">รูปประกอบจากชุดภาพโครงการพลังงาน · artroninnovative.co.th</figcaption>
@@ -114,11 +120,11 @@
     <p class="ds">แปลง RS-485 สู่ LoRaWAN ส่งข้อมูลไร้สายระยะไกล ตัวเครื่องมาตรฐาน IP68 แบตเตอรี่ใช้งานได้นานกว่าหนึ่งปีตามข้อมูลผลิตภัณฑ์ เหมาะกับการติดตามสภาพแวดล้อม</p>
     <p class="srcnote">ตามข้อมูลผลิตภัณฑ์ · artroninnovative.co.th</p>
     <p><span class="wait">รอข้อมูลเคส</span> ยังไม่มีจำนวนจุดติดตั้งหรือระยะเวลาใช้งานจริงที่เปิดเผยได้</p>
-    <p><a class="alink" href="../innovative/">รายละเอียด ModuRa-01 →</a></p>
+    <p><a class="alink" href="../innovative/#modura-01">รายละเอียด ModuRa-01 →</a></p>
    </div>
   </article>
 
-  <article class="case" id="healthcare" style="grid-template-columns:1fr">
+  <article class="case" id="healthcare" data-industry="hospital" style="grid-template-columns:1fr">
    <div class="copy" data-r>
     <p class="label">โรงพยาบาล · Smart Healthcare</p>
     <h3>ระบบ IoT สำหรับงานในโรงพยาบาล</h3>
@@ -135,7 +141,7 @@
 
   <div class="sample" data-r style="border-top:1px solid var(--rule);padding-top:48px;margin-top:12px">
    <div class="num"><svg class="enso" viewBox="0 0 40 40" aria-hidden="true"><path pathLength="1" filter="url(#brush)" stroke-width="2.4" d="M27.5 6.8C21 3.6 11.6 5.6 7.6 12.6 3.4 20 6.4 30.4 14.6 33.6c7.6 3 16.8-.6 19.2-8.6 1.4-4.6.4-9.8-3-13.6"/><path pathLength="1" filter="url(#brush)" stroke-width=".8" opacity=".55" d="M26 8.4C20.4 5.8 12.6 7.6 9.4 13.6 6 20 8.4 28.6 15.4 31.6c6.6 2.8 14.4-.4 16.6-7.2"/></svg><span class="label">07 / ความไว้วางใจ</span></div>
-   <h2 style="margin-top:14px">รางวัลที่อ้างอิงได้</h2>
+   <h2 style="margin-top:14px">รางวัลและการยอมรับ</h2>
    <div class="awgrid">
     <figure>
      <img src="../assets/award-2025-960-s.webp" width="720" height="405" alt="Technology for Equipment and Machinery Awards 2025" loading="lazy" decoding="async">
@@ -171,15 +177,15 @@
   <img class="flogo" src="../assets/artron-italic-white.svg" alt="Artron Innovative" width="132" height="36">
   <div class="num" data-r><svg class="enso" viewBox="0 0 40 40" aria-hidden="true"><path pathLength="1" filter="url(#brush)" stroke-width="2.4" d="M27.5 6.8C21 3.6 11.6 5.6 7.6 12.6 3.4 20 6.4 30.4 14.6 33.6c7.6 3 16.8-.6 19.2-8.6 1.4-4.6.4-9.8-3-13.6"/><path pathLength="1" filter="url(#brush)" stroke-width=".8" opacity=".55" d="M26 8.4C20.4 5.8 12.6 7.6 9.4 13.6 6 20 8.4 28.6 15.4 31.6c6.6 2.8 14.4-.4 16.6-7.2"/></svg></div>
   <h2 data-r style="margin-top:26px">สิ่งดี ๆ เริ่มต้น<br>จากการคุยกัน.</h2>
-  <a class="btn inv" data-r href="../contact/" style="margin-top:34px">ปรึกษาโครงการ <span>↗</span></a>
+  <a class="btn inv" data-r href="../contact/#cta" style="margin-top:34px">ปรึกษาโครงการ <span>↗</span></a>
   <div class="row">
    <div><b>Artron Innovative</b>IoT · Automation · การผลิต<br>
-    <a href="../works/">ผลงาน</a> <a href="../innovative/">Innovative</a> <a href="../about/">เกี่ยวกับ</a> <a href="../contact/">ติดต่อ</a><br>
+    <a href="../works/">ผลงาน</a> <a href="../innovative/">Innovative</a> <a href="../about/">เกี่ยวกับเรา</a> <a href="../contact/">ติดต่อ</a><br>
     <a href="https://www.factorypro.ai/" target="_blank" rel="noopener">Factory Pro ↗</a> <a href="https://www.facebook.com/ArtronInnovative" target="_blank" rel="noopener">Facebook ↗</a></div>
    <div><b>Artron Academy</b>หลักสูตรเรียนรู้การลงมือสร้าง<br>STEM · Robotics<br>
     <a href="../academy/">หน้า Academy</a> <a href="https://www.facebook.com/ArtronAcademy/" target="_blank" rel="noopener">Facebook ↗</a></div>
    <div><b>Artron Shop</b>บริษัท อาร์ทรอน ชอป จำกัด<br>อุปกรณ์อิเล็กทรอนิกส์สำหรับนักสร้าง<br>
-    <a href="https://www.artronshop.co.th/" target="_blank" rel="noopener">artronshop.co.th ↗</a> <a href="https://page.line.me/280czymm" target="_blank" rel="noopener">LINE Official ↗</a></div>
+    <a href="https://www.artronshop.co.th/" target="_blank" rel="noopener">artronshop.co.th ↗</a> <a href="https://lin.ee/JC66E7h" target="_blank" rel="noopener">LINE @artronshop ↗</a></div>
   </div>
   <div class="base"><span>37/145 หมู่ 5 ถนนติวานนท์ ปากเกร็ด นนทบุรี 11120 · +66 2 003 3688 · sales@artroninnovative.co.th</span><span>© 2026 Artron Innovative · เทคโนโลยี · มนุษย์ · ธรรมชาติ</span></div>
  </div>

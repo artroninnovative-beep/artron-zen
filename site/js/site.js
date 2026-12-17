@@ -49,19 +49,19 @@
   const ed = D.querySelector('.subhero.editorial');
   if (ed) {
     const scene = ed.querySelector('.scene');
-    if (scene && !scene.parentElement.classList.contains('scene-tilt')) {
+    if (scene && !scene.closest('.scene-tilt')) {
       const tilt = D.createElement('div');
       tilt.className = 'scene-tilt';
       scene.parentNode.insertBefore(tilt, scene);
       tilt.appendChild(scene);
-      if (!RM) {
+    }
+    if (scene && !RM) {
         ['a', 'b'].forEach(n => {
           const d = D.createElement('div');
           d.className = 'drift ' + n;
           d.setAttribute('aria-hidden', 'true');
-          tilt.parentNode.insertBefore(d, ed.querySelector('.scrim'));
+          ed.insertBefore(d, ed.querySelector('.scrim'));
         });
-      }
     }
     const tiltEl = ed.querySelector('.scene-tilt');
     const play = () => {
@@ -135,9 +135,9 @@
         sec.querySelectorAll('.nd, .stg').forEach(n => n.classList.add('on'));
         return;
       }
-      const r = sec.getBoundingClientRect();
-      const h = Math.max(sec.offsetHeight, 1);
-      let p = (innerHeight * 0.85 - r.top) / (h * 0.7);
+      const r = sec.querySelector('.avis').getBoundingClientRect();
+      const h = Math.max(r.height, 320);
+      let p = (innerHeight * 0.92 - r.top) / Math.min(h * 0.72, innerHeight * 0.8);
       p = Math.min(1, Math.max(0, p));
       p = ease(p);
       sec.querySelectorAll('.bs').forEach(x => x.style.setProperty('--d', (1 - p).toFixed(4)));
